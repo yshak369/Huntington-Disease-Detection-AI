@@ -48,7 +48,7 @@ def load_audio_data(data_dir):
     return np.array(features), np.array(labels)
 
 # Load data from your dataset folder
-data_dir = r"C:\Users\vgopa\Datasets\Audio_files"
+data_dir = r"Audio_files"
 features, labels = load_audio_data(data_dir)
 
 # Encode the labels

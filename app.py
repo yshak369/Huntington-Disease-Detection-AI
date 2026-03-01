@@ -18,7 +18,7 @@ if not os.path.exists('uploads'):
     os.makedirs('uploads')
 
 # Load the trained model and label encoder
-model = load_model("huntington_audio_model.h5")
+model = load_model("huntington_audio_model.h5", compile=False)
 label_classes = np.load("label_encoder.npy", allow_pickle=True)
 label_encoder = LabelEncoder()
 label_encoder.classes_ = label_classes
