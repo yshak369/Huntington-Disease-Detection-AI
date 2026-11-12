@@ -66,7 +66,7 @@ const LoginPage: React.FC<LoginPageProps> = ({ setIsAuthenticated }) => {
       // Simulate network delay
       await new Promise(resolve => setTimeout(resolve, 1500));
       
-      // For demo purposes, we'll just check if email and password are not empty
+      // DEMO ONLY: there is no real authentication. Any non-empty email/password is accepted and the "user" is kept in localStorage.
       if (email && password) {
         // Save email if remember me is checked
         if (rememberMe) {

@@ -14,9 +14,9 @@ const ContactPage: React.FC = () => {
     setIsSubmitting(true);
 
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1000));
-      toast.success('Message sent successfully!');
+      // Demo only: this form is not connected to any mailbox or backend.
+      await new Promise(resolve => setTimeout(resolve, 500));
+      toast('This is a demo form and is not connected to a mailbox. Please reach out via GitHub.', { icon: 'ℹ️', duration: 6000 });
       
       // Reset form
       setName('');
@@ -39,7 +39,7 @@ const ContactPage: React.FC = () => {
           <div className="text-center">
             <h1 className="text-4xl md:text-5xl font-bold mb-6">Contact Us</h1>
             <p className="text-xl max-w-3xl mx-auto text-blue-100">
-              Have questions or want to learn more about our services? We're here to help.
+              Questions or feedback about this project?
             </p>
           </div>
         </div>
@@ -52,7 +52,7 @@ const ContactPage: React.FC = () => {
             <div>
               <h2 className="text-3xl font-bold text-gray-900 mb-6">Get in Touch</h2>
               <p className="text-lg text-gray-600 mb-8">
-                Fill out the form below and our team will get back to you as soon as possible.
+                This demo form is not connected to a mailbox. To reach the developer, open an issue or message via GitHub (github.com/yshak369).
               </p>
               
               <form onSubmit={handleSubmit} className="space-y-6">
@@ -143,11 +143,9 @@ const ContactPage: React.FC = () => {
                       <MapPin className="h-6 w-6 text-blue-600" />
                     </div>
                     <div className="ml-4">
-                      <h4 className="text-lg font-medium text-gray-900">Our Location</h4>
+                      <h4 className="text-lg font-medium text-gray-900">Project</h4>
                       <p className="mt-1 text-gray-600">
-                        123 Medical Center Dr<br />
-                        Boston, MA 02115<br />
-                        United States
+                        NeuroDetect (student research prototype)
                       </p>
                     </div>
                   </div>
@@ -157,10 +155,9 @@ const ContactPage: React.FC = () => {
                       <Mail className="h-6 w-6 text-blue-600" />
                     </div>
                     <div className="ml-4">
-                      <h4 className="text-lg font-medium text-gray-900">Email Us</h4>
+                      <h4 className="text-lg font-medium text-gray-900">GitHub</h4>
                       <p className="mt-1 text-gray-600">
-                        info@neurodetect.com<br />
-                        support@neurodetect.com
+                        github.com/yshak369
                       </p>
                     </div>
                   </div>
@@ -170,10 +167,9 @@ const ContactPage: React.FC = () => {
                       <Phone className="h-6 w-6 text-blue-600" />
                     </div>
                     <div className="ml-4">
-                      <h4 className="text-lg font-medium text-gray-900">Call Us</h4>
+                      <h4 className="text-lg font-medium text-gray-900">Phone</h4>
                       <p className="mt-1 text-gray-600">
-                        +1 (555) 123-4567<br />
-                        Mon-Fri, 9am-5pm EST
+                        Not applicable (demo project)
                       </p>
                     </div>
                   </div>
@@ -241,14 +237,14 @@ const ContactPage: React.FC = () => {
             <div className="bg-white p-6 rounded-lg shadow-sm">
               <h3 className="text-xl font-bold text-gray-900 mb-3">How accurate is your AI model?</h3>
               <p className="text-gray-600">
-                Our AI model has been trained on thousands of samples and has achieved an accuracy rate of over 90% in clinical trials. However, it should be used as a screening tool and not as a definitive diagnosis.
+                The model is trained on a very small set of audio clips and has not been clinically validated. In cross-validation on the available data its accuracy was around chance level, so its output should not be relied on. It is a demonstration, not a screening or diagnostic tool.
               </p>
             </div>
             
             <div className="bg-white p-6 rounded-lg shadow-sm">
               <h3 className="text-xl font-bold text-gray-900 mb-3">Is my data secure?</h3>
               <p className="text-gray-600">
-                Yes, we take data security very seriously. All data is encrypted both in transit and at rest, and we comply with HIPAA and other relevant regulations to ensure your information is protected.
+                This is a demo and is not HIPAA-compliant. Uploaded audio is processed on the server only to produce a prediction, and the temporary file is deleted immediately afterwards. Please do not upload real patient recordings.
               </p>
             </div>
             
@@ -262,7 +258,7 @@ const ContactPage: React.FC = () => {
             <div className="bg-white p-6 rounded-lg shadow-sm">
               <h3 className="text-xl font-bold text-gray-900 mb-3">Can I use this for remote patients?</h3>
               <p className="text-gray-600">
-                Yes, our platform is designed to be used remotely. Patients can record their voice using any standard recording device and the file can be uploaded to our platform for analysis.
+                The demo accepts a .wav or .mp3 recording from any device. It is intended for experimentation only, not for use with real patients.
               </p>
             </div>
           </div>

@@ -19,7 +19,7 @@ const PrivacyPolicy: React.FC = () => {
           <div className="px-6 py-8 md:px-10 md:py-12">
             <div className="prose prose-blue max-w-none">
               <p className="text-lg text-gray-600 mb-8">
-                At NeuroDetect, we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our platform.
+                NeuroDetect is a student research demo. This page explains, in plain terms, what the demo does with the information you give it. It is not a legal agreement and the demo is not HIPAA-compliant. Please do not upload real patient recordings.
               </p>
               
               <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4 flex items-center">
@@ -48,8 +48,7 @@ const PrivacyPolicy: React.FC = () => {
               </p>
               <ul className="list-disc pl-6 mb-6 text-gray-600">
                 <li>Analyze speech patterns for potential signs of Huntington Disease</li>
-                <li>Generate reports and recommendations</li>
-                <li>Improve our AI models and algorithms</li>
+                <li>Show an experimental prediction in the demo interface</li>
               </ul>
               
               <h3 className="text-xl font-bold text-gray-900 mt-6 mb-3">Technical Information</h3>
@@ -90,11 +89,9 @@ const PrivacyPolicy: React.FC = () => {
                 We implement appropriate technical and organizational measures to protect your personal information, including:
               </p>
               <ul className="list-disc pl-6 mb-6 text-gray-600">
-                <li>Encryption of data in transit and at rest</li>
-                <li>Regular security assessments and audits</li>
-                <li>Access controls and authentication mechanisms</li>
-                <li>Employee training on data protection</li>
-                <li>Compliance with industry standards and regulations</li>
+                <li>Uploaded audio is processed only to produce a prediction, and the temporary file is deleted immediately afterwards</li>
+                <li>Audio files are not stored or used to retrain the model</li>
+                <li>Account login in this demo is simulated and kept in your own browser's local storage; no passwords are sent to or stored on a server</li>
               </ul>
               
               <h2 className="text-2xl font-bold text-gray-900 mt-8 mb-4">Data Sharing and Disclosure</h2>
@@ -153,8 +150,7 @@ const PrivacyPolicy: React.FC = () => {
                   123 Medical Center Dr<br />
                   Boston, MA 02115<br />
                   United States<br /><br />
-                  <strong>Email:</strong> privacy@neurodetect.com<br />
-                  <strong>Phone:</strong> +1 (555) 123-4567
+                  <strong>GitHub:</strong> github.com/yshak369
                 </p>
               </div>
             </div>

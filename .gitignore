@@ -1,4 +1,23 @@
-# Ignore virtual environment
+# Python
+__pycache__/
+*.py[cod]
 venv/
+.venv/
+.pytest_cache/
+.env
+
+# Runtime files
+uploads/
+
+# Frontend
 Frontend/node_modules/
+Frontend/dist/
 Frontend/build/
+Frontend/.env
+Frontend/.bolt/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

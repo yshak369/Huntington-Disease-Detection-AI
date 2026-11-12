@@ -14,7 +14,7 @@ const LandingPage: React.FC = () => {
               Advanced Huntington Disease Detection Through Voice Analysis
             </h1>
             <p className="text-xl mb-8 text-blue-100">
-              Our AI-powered platform analyzes speech patterns to detect early signs of Huntington Disease, enabling earlier intervention and better patient outcomes.
+              A research prototype that explores whether short voice recordings can be analyzed with machine learning to flag speech patterns for further study. Experimental only, not a medical device.
             </p>
             <div className="flex flex-col sm:flex-row gap-4">
               <Link to="/signup" className="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-lg transition-colors inline-flex items-center justify-center">
@@ -80,7 +80,7 @@ const LandingPage: React.FC = () => {
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Why Choose NeuroDetect</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Our platform offers several advantages over traditional diagnostic methods.
+              What this prototype explores.
             </p>
           </div>
           
@@ -91,7 +91,7 @@ const LandingPage: React.FC = () => {
               </div>
               <h3 className="text-lg font-bold text-gray-900 mb-2">Early Detection</h3>
               <p className="text-gray-600">
-                Identify potential signs of Huntington Disease before traditional symptoms appear.
+                Investigates whether speech features could one day support earlier screening. This is an open research question, not a proven capability.
               </p>
             </div>
             
@@ -101,7 +101,7 @@ const LandingPage: React.FC = () => {
               </div>
               <h3 className="text-lg font-bold text-gray-900 mb-2">Non-Invasive</h3>
               <p className="text-gray-600">
-                No need for invasive procedures or complex medical equipment.
+                Only an audio recording is needed. No invasive procedures or special equipment.
               </p>
             </div>
             
@@ -109,9 +109,9 @@ const LandingPage: React.FC = () => {
               <div className="mx-auto bg-blue-100 p-3 rounded-full w-14 h-14 flex items-center justify-center mb-4">
                 <Award className="h-7 w-7 text-blue-600" />
               </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">High Accuracy</h3>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">Early Prototype</h3>
               <p className="text-gray-600">
-                Our AI model has been trained on thousands of samples for reliable results.
+                The model is trained on a very small dataset and has not been clinically validated. Results are for demonstration only.
               </p>
             </div>
             
@@ -119,9 +119,9 @@ const LandingPage: React.FC = () => {
               <div className="mx-auto bg-blue-100 p-3 rounded-full w-14 h-14 flex items-center justify-center mb-4">
                 <Users className="h-7 w-7 text-blue-600" />
               </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">Expert Support</h3>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">Open Source</h3>
               <p className="text-gray-600">
-                Access to healthcare professionals who can interpret results and provide guidance.
+                The full code (React, Flask, TensorFlow) is public on GitHub for anyone to review.
               </p>
             </div>
           </div>
@@ -131,9 +131,9 @@ const LandingPage: React.FC = () => {
       {/* CTA Section */}
       <section className="py-16 md:py-24 bg-gradient-to-r from-blue-800 to-indigo-900 text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">Ready to Get Started?</h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-6">Try the Demo</h2>
           <p className="text-xl mb-8 max-w-3xl mx-auto">
-            Join thousands of healthcare providers who are already using our platform to improve patient outcomes.
+            Upload a short voice recording and see how the prototype model responds. Remember: it is experimental and not a diagnostic tool.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/signup" className="bg-white text-blue-800 hover:bg-blue-50 font-bold py-3 px-8 rounded-lg transition-colors inline-flex items-center justify-center">

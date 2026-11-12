@@ -23,6 +23,14 @@ interface AnalysisResult {
   fileUrl?: string; // URL for viewing/downloading the file
 }
 
+// Backend base URL. Empty in development (Vite proxies /predict to Flask, see vite.config.ts).
+// Set VITE_API_URL for a deployed backend, e.g. https://my-api.onrender.com
+const API_URL = import.meta.env.VITE_API_URL ?? '';
+
+// Which model class is reported as "Positive". Must match the folder name used in training
+// (Audio_files/<class>/). Change this if your positive class has a different label.
+const POSITIVE_LABEL = 'Yes';
+
 const Dashboard: React.FC = () => {
   const { user } = useUser();
   const [file, setFile] = useState<File | null>(null);
@@ -75,7 +83,7 @@ const Dashboard: React.FC = () => {
     }
   };
 
-  // Simulated analysis without an API call
+  // Sends the audio file to the Flask backend (/predict) and shows the model's real output.
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!file) {
@@ -83,35 +91,40 @@ const Dashboard: React.FC = () => {
       return;
     }
     setIsUploading(true);
+    toast.loading('Analyzing audio...', { id: 'upload' });
     try {
-      // Simulate processing delay
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      const formData = new FormData();
+      formData.append('audio', file);
 
-      // Generate a random prediction and confidence
-      const randomResult = Math.random() > 0.5 ? 'Positive' : 'Negative';
-      const randomConfidence = Math.floor(Math.random() * 20) + 75; // value between 75 and 95%
+      const response = await fetch(`${API_URL}/predict`, { method: 'POST', body: formData });
+      const data = await response.json().catch(() => ({}));
 
-      setResult(`Prediction: ${randomResult}`);
-      setResultClass(randomResult);
-      setConfidence(randomConfidence);
+      if (!response.ok) {
+        throw new Error(data.error || `Server responded with status ${response.status}`);
+      }
 
-      // Create a blob URL for the file to enable viewing and downloading
+      const predictedClass = data.prediction === POSITIVE_LABEL ? 'Positive' : 'Negative';
+      const confidencePct = Math.round((data.confidence ?? 0) * 100);
+
+      setResult(`Prediction: ${predictedClass}`);
+      setResultClass(predictedClass);
+      setConfidence(confidencePct);
+
+      // Blob URL so the uploaded file can be viewed/downloaded from the history table
       const fileUrl = URL.createObjectURL(file);
 
-      // Create a new history entry with the analysis result and file URL
       const newEntry: AnalysisResult = {
         id: Date.now(),
         date: new Date().toISOString().split('T')[0],
         filename: file.name,
-        result: randomResult,
-        confidence: randomConfidence,
+        result: predictedClass,
+        confidence: confidencePct,
         fileUrl,
       };
 
       setUploadHistory([newEntry, ...uploadHistory]);
-      toast.success('Analysis completed successfully', { id: 'upload' });
+      toast.success('Analysis completed', { id: 'upload' });
 
-      // Optionally, add some animation for the result appearance
       const resultContainer = document.getElementById('result-container');
       resultContainer?.classList.add('animate-pulse');
       setTimeout(() => {
@@ -119,7 +132,8 @@ const Dashboard: React.FC = () => {
       }, 1000);
     } catch (error) {
       console.error('An error occurred:', error);
-      toast.error('Failed to analyze the audio file', { id: 'upload' });
+      const message = error instanceof Error ? error.message : 'Failed to analyze the audio file';
+      toast.error(message, { id: 'upload' });
     } finally {
       setIsUploading(false);
     }
@@ -314,7 +328,7 @@ const Dashboard: React.FC = () => {
                   <li className="transition-transform duration-200 hover:translate-x-1">Use natural speech patterns</li>
                 </ul>
                 <p className="text-xs text-gray-500 mt-4">
-                  Note: This tool is meant to assist healthcare professionals and should not replace proper medical diagnosis.
+                  Note: This is an experimental research prototype trained on a very small dataset. It is not a medical device, has not been clinically validated, and must not be used for diagnosis or medical decisions.
                 </p>
               </div>
             </div>

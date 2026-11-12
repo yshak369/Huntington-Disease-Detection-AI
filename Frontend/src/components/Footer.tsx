@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Brain, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
+import { Brain, Mail, MapPin, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react';
 
 const Footer: React.FC = () => {
   return (
@@ -13,7 +13,7 @@ const Footer: React.FC = () => {
               <span className="font-bold text-xl">NeuroDetect</span>
             </div>
             <p className="text-gray-400 mb-4">
-              Advanced Huntington Disease detection through audio analysis, providing early diagnosis and better patient outcomes.
+              A speech-analysis research prototype for Huntington Disease. Experimental; not a medical device.
             </p>
             <div className="flex space-x-4">
               <a href="#" className="text-gray-400 hover:text-blue-400 transition-colors">
@@ -72,15 +72,11 @@ const Footer: React.FC = () => {
             <ul className="space-y-2">
               <li className="flex items-center">
                 <MapPin className="h-5 w-5 mr-2 text-blue-400" />
-                <span className="text-gray-400">123 Medical Center Dr, Boston, MA</span>
-              </li>
-              <li className="flex items-center">
-                <Phone className="h-5 w-5 mr-2 text-blue-400" />
-                <span className="text-gray-400">+1 (555) 123-4567</span>
+                <span className="text-gray-400">Student research prototype</span>
               </li>
               <li className="flex items-center">
                 <Mail className="h-5 w-5 mr-2 text-blue-400" />
-                <span className="text-gray-400">info@neurodetect.com</span>
+                <a href="https://github.com/yshak369" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-blue-400">github.com/yshak369</a>
               </li>
             </ul>
           </div>
